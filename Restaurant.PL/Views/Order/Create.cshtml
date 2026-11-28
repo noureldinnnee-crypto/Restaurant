@@ -1,0 +1,50 @@
+﻿@model Restaurant.DAL.Models.Order
+
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<h2>Create Order</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone"
+               type="tel"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address"></label>
+        <input asp-for="Address"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PaymentMethod"></label>
+
+        <select asp-for="PaymentMethod" class="form-select">
+            <option value="">-- Choose Payment Method --</option>
+            <option value="Cash">Cash</option>
+            <option value="Visa">Visa</option>
+        </select>
+    </div>
+
+    <hr />
+
+    <button type="submit" class="btn btn-success">
+        Continue
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

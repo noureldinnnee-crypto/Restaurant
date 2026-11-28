@@ -1,0 +1,219 @@
+﻿@model IEnumerable<Restaurant.DAL.Models.Product>
+
+@{
+    ViewData["Title"] = "Restaurant Menu";
+}
+
+<div class="menu-container">
+
+    <div class="menu-header">
+        <h1>🍽️ Restaurant Menu</h1>
+        <p>Choose your favorite meal</p>
+    </div>
+
+    <form method="get" class="search-box">
+
+        <input type="text"
+               name="search"
+               placeholder="Search for your favorite meal..." />
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="food-card">
+
+                    <div class="food-card-top">
+
+                        <span class="food-icon">
+                            🍴
+                        </span>
+
+                        @if (item.Category != null)
+                        {
+                            <span class="category-badge">
+                                @item.Category.Name
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <h3>@item.Name</h3>
+
+
+                    <div class="price">
+                        @item.Price
+                        <span>EGP</span>
+                    </div>
+
+
+                    <a asp-controller="Order"
+                       asp-action="Create"
+                       class="order-btn">
+
+                        Order Now
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<style>
+
+    .menu-container {
+        max-width: 1250px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    .menu-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .menu-header h1 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .menu-header p {
+            color: #777;
+            font-size: 17px;
+        }
+
+
+    /* Search */
+
+    .search-box {
+        display: flex;
+        max-width: 650px;
+        margin: 0 auto 45px;
+    }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px 0 0 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box button {
+            border: none;
+            padding: 0 28px;
+            background: #212529;
+            color: white;
+            font-size: 16px;
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+        }
+
+            .search-box button:hover {
+                background: #000;
+            }
+
+
+    /* Card */
+
+    .food-card {
+        background: white;
+        border: 1px solid #e8e8e8;
+        border-radius: 18px;
+        padding: 24px;
+        height: 100%;
+        transition: 0.25s;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+        .food-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+
+    .food-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .food-icon {
+        font-size: 28px;
+    }
+
+
+    .category-badge {
+        background: #f1f1f1;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 13px;
+        color: #555;
+    }
+
+
+    .food-card h3 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+
+    .price {
+        font-size: 27px;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+        .price span {
+            font-size: 15px;
+            font-weight: normal;
+            color: #777;
+        }
+
+
+    /* Order Button */
+
+    .order-btn {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+        background: #198754;
+        color: white;
+        padding: 13px 18px;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .order-btn:hover {
+            background: #146c43;
+            color: white;
+        }
+
+        .order-btn span {
+            font-size: 22px;
+        }
+
+</style>

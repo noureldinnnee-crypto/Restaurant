@@ -1,0 +1,70 @@
+﻿@model Restaurant.DAL.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+
+    int grandTotal = 0;
+}
+
+<h2>Order Details</h2>
+
+<hr />
+
+<h4>Customer Name : @Model.Name</h4>
+<h4>Customer Phone Number: @Model.Phone</h4>
+
+
+<h5>Date : @Model.OrderDate.ToString("dd/MM/yyyy hh:mm tt")</h5>
+
+<br />
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model.OrderDetails)
+        {
+            var total = item.Product.Price * item.Quantity;
+            grandTotal += total;
+
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Product.Price EGP</td>
+                <td>@item.Quantity</td>
+                <td>@total EGP</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<h4 class="text-end">
+    Total Price :
+    <span class="text-success">@grandTotal EGP</span>
+</h4>
+
+<hr />
+
+<form asp-action="ConfirmOrder" method="post">
+
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <button type="submit" class="btn btn-success">
+        Confirm Order
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

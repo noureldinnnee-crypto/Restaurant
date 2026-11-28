@@ -1,0 +1,98 @@
+﻿@model IEnumerable<Restaurant.DAL.Models.Product>
+
+@{
+    ViewData["Title"] = "Add Products";
+}
+
+<h2 class="mb-4">Choose Your Products</h2>
+
+<form asp-action="AddProducts" method="post">
+
+    <input type="hidden" name="OrderId" value="@ViewBag.OrderId" />
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 col-lg-3 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            @item.Name
+                        </h5>
+
+                        <h4 class="text-success mb-4">
+                            @item.Price EGP
+                        </h4>
+
+                        <input type="hidden"
+                               name="ProductIds"
+                               value="@item.Id" />
+
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+
+                            <button type="button"
+                                    class="btn btn-outline-danger"
+                                    onclick="decrease(this)">
+                                -
+                            </button>
+
+                            <input type="number"
+                                   name="Quantities"
+                                   value="0"
+                                   min="0"
+                                   class="form-control text-center quantity-input"
+                                   style="width:70px;" />
+
+                            <button type="button"
+                                    class="btn btn-outline-success"
+                                    onclick="increase(this)">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="mt-4">
+
+        <button type="submit" class="btn btn-success btn-lg">
+            Buy
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary btn-lg">
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+<script>
+    function increase(button) {
+
+        var input = button.parentElement.querySelector(".quantity-input");
+
+        input.value = parseInt(input.value) + 1;
+    }
+
+    function decrease(button) {
+
+        var input = button.parentElement.querySelector(".quantity-input");
+
+        if (parseInt(input.value) > 0) {
+            input.value = parseInt(input.value) - 1;
+        }
+    }
+</script>

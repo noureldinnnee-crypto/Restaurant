@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Restaurant.BLL/Restaurant.BLL.csproj" />
+  <Project Path="Restaurant.DAL/Restaurant.DAL.csproj" />
+  <Project Path="Restaurant.PL/Restaurant.PL.csproj" />
+</Solution>

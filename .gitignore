@@ -1,0 +1,11 @@
+.vs/
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+.idea/
+[Dd]ebug/
+[Rr]elease/
+.env
+.env.*
+secrets.jsontest-ignore.txt
